@@ -91,14 +91,26 @@ DEDUCTION_FIELDS = [
 ]
 
 
-@asynccontextmanager
-async def lifespan(_app: FastAPI):
+_db_initialized = False
+
+
+def ensure_initialized() -> None:
+    """Create tables and seed demo user once per process (serverless-safe)."""
+    global _db_initialized
+    if _db_initialized:
+        return
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
         seed_demo_data(db)
     finally:
         db.close()
+    _db_initialized = True
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    ensure_initialized()
     yield
 
 
@@ -755,8 +767,28 @@ def download_report(
     # Prevent path traversal
     safe_name = Path(report.file_name).name
     file_path = (REPORTS_DIR / safe_name).resolve()
-    if not file_path.is_relative_to(REPORTS_DIR.resolve()) or not file_path.exists():
+    if not file_path.is_relative_to(REPORTS_DIR.resolve()):
         raise HTTPException(status_code=404, detail="PDF file not found on server.")
+    if not file_path.exists():
+        # Serverless fallback: regenerate PDF on the fly from saved calculation snapshot
+        profile = _get_or_create_profile(db, current_user)
+        if report.calculation and report.calculation.result_json:
+            result = json.loads(report.calculation.result_json)
+        else:
+            result, _ = _compute_for_user(db, current_user, report.financial_year)
+        generate_tax_pdf(
+            output_path=file_path,
+            title=report.title,
+            user_name=current_user.full_name,
+            user_email=current_user.email,
+            profile={
+                "city": profile.city,
+                "age": profile.age,
+                "employment_type": profile.employment_type,
+                "pan_masked": profile.pan_masked,
+            },
+            result=result,
+        )
     download_name = re.sub(r"[^A-Za-z0-9._-]+", "_", report.title).strip("_") or safe_name
     if not download_name.lower().endswith(".pdf"):
         download_name += ".pdf"

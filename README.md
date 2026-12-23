@@ -176,6 +176,23 @@ npm.cmd run build
 
 ---
 
+## Deploy on Vercel
+
+This repository is pre-configured for single-project **Vercel** deployment (`vercel.json` + `api/index.py` + root `requirements.txt`):
+
+1. Push your changes to GitHub (`https://github.com/tbalaji343/AI-SMART-TAX-PLANNER`).
+2. Go to [vercel.com/new](https://vercel.com/new) and import `tbalaji343/AI-SMART-TAX-PLANNER`.
+3. Keep the detected **Root Directory** as `.` (Vercel reads `vercel.json` automatically to build `frontend/dist` and route `/api/*` to `api/index.py`).
+4. Add Environment Variables in **Vercel Project Settings → Environment Variables**:
+   - `JWT_SECRET_KEY`: a strong random string (at least 32 characters) — **recommended** so login tokens remain valid across serverless cold starts.
+   - `ENABLE_DEMO_USER`: `true` (seeds `demo@smarttax.in` / `Demo@2026!`)
+   - `GEMINI_API_KEY` *(optional)* or `OPENAI_API_KEY` *(optional)* for live LLM responses.
+5. Click **Deploy**.
+
+> **Storage Note:** On Vercel, SQLite runs inside ephemeral `/tmp/smarttax_data` (ideal for demos and instant deployment). PDF downloads automatically regenerate if a cold start occurs. For persistent multi-user production storage, connect a hosted PostgreSQL database (such as Neon or Supabase) and set `DATABASE_URL` in Vercel Environment Variables.
+
+---
+
 ## Security Notes
 
 - Passwords are hashed using **bcrypt** (`rounds=12`).
