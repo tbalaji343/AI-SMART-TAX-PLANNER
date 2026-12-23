@@ -1,0 +1,302 @@
+{
+  "metadata": {
+    "description": "Configurable Indian Income Tax Rules verified against official Government of India / Income Tax Department provisions.",
+    "last_verified": "2026-12-22",
+    "sources": [
+      "https://www.incometaxindia.gov.in",
+      "https://www.incometax.gov.in",
+      "Union Budget 2024, Union Budget 2025, Union Budget 2026",
+      "Income-tax Act, 1961 (FY 2024-25 & FY 2025-26) and Income-tax Act, 2025 (effective 1 April 2026, FY 2026-27)"
+    ]
+  },
+  "default_fy": "2026-27",
+  "financial_years": {
+    "2026-27": {
+      "financial_year": "2026-27",
+      "assessment_year": "2027-28",
+      "label": "FY 2026-27 (AY 2027-28)",
+      "governing_act": "Income-tax Act, 2025 (effective 1 April 2026; Finance Act 2026)",
+      "cess_rate": 0.04,
+      "hra_metro_cities": [
+        "Delhi",
+        "Mumbai",
+        "Kolkata",
+        "Chennai",
+        "Bengaluru",
+        "Hyderabad",
+        "Pune",
+        "Ahmedabad"
+      ],
+      "hra_metro_rate": 0.50,
+      "hra_non_metro_rate": 0.40,
+      "hra_note": "8 designated metro cities qualify for 50% of Basic+DA under the Old Regime (expanded from 4 cities starting FY 2026-27).",
+      "house_property_std_deduction_rate": 0.30,
+      "house_property_loss_cap_old": 200000,
+      "professional_tax_cap_old": 2500,
+      "employer_perquisite_cap": 750000,
+      "deduction_caps": {
+        "sec_80c": 150000,
+        "sec_80ccd_1b": 50000,
+        "sec_80ccd_2_new_pct": 0.14,
+        "sec_80ccd_2_old_private_pct": 0.10,
+        "sec_80ccd_2_old_govt_pct": 0.14,
+        "sec_80d_self_below_60": 25000,
+        "sec_80d_self_senior": 50000,
+        "sec_80d_parents_below_60": 25000,
+        "sec_80d_parents_senior": 50000,
+        "sec_80d_preventive": 5000,
+        "sec_24b_self_occupied": 200000,
+        "sec_80tta": 10000,
+        "sec_80ttb": 50000
+      },
+      "new_regime": {
+        "name": "New Tax Regime (Default)",
+        "is_default": true,
+        "standard_deduction": 75000,
+        "slabs": [
+          { "min": 0, "max": 400000, "rate": 0.00 },
+          { "min": 400000, "max": 800000, "rate": 0.05 },
+          { "min": 800000, "max": 1200000, "rate": 0.10 },
+          { "min": 1200000, "max": 1600000, "rate": 0.15 },
+          { "min": 1600000, "max": 2000000, "rate": 0.20 },
+          { "min": 2000000, "max": 2400000, "rate": 0.25 },
+          { "min": 2400000, "max": null, "rate": 0.30 }
+        ],
+        "rebate_87a": {
+          "max_taxable_income": 1200000,
+          "max_rebate": 60000,
+          "resident_only": true,
+          "marginal_relief": true
+        },
+        "surcharge": [
+          { "threshold": 5000000, "rate": 0.10 },
+          { "threshold": 10000000, "rate": 0.15 },
+          { "threshold": 20000000, "rate": 0.25 }
+        ],
+        "surcharge_note": "Capped at 25% under the New Tax Regime (37% bracket not applicable)."
+      },
+      "old_regime": {
+        "name": "Old Tax Regime",
+        "is_default": false,
+        "standard_deduction": 50000,
+        "slabs_by_age": {
+          "below_60": [
+            { "min": 0, "max": 250000, "rate": 0.00 },
+            { "min": 250000, "max": 500000, "rate": 0.05 },
+            { "min": 500000, "max": 1000000, "rate": 0.20 },
+            { "min": 1000000, "max": null, "rate": 0.30 }
+          ],
+          "senior_60_79": [
+            { "min": 0, "max": 300000, "rate": 0.00 },
+            { "min": 300000, "max": 500000, "rate": 0.05 },
+            { "min": 500000, "max": 1000000, "rate": 0.20 },
+            { "min": 1000000, "max": null, "rate": 0.30 }
+          ],
+          "super_senior_80_plus": [
+            { "min": 0, "max": 500000, "rate": 0.00 },
+            { "min": 500000, "max": 1000000, "rate": 0.20 },
+            { "min": 1000000, "max": null, "rate": 0.30 }
+          ]
+        },
+        "rebate_87a": {
+          "max_taxable_income": 500000,
+          "max_rebate": 12500,
+          "resident_only": true,
+          "marginal_relief": false
+        },
+        "surcharge": [
+          { "threshold": 5000000, "rate": 0.10 },
+          { "threshold": 10000000, "rate": 0.15 },
+          { "threshold": 20000000, "rate": 0.25 },
+          { "threshold": 50000000, "rate": 0.37 }
+        ],
+        "surcharge_note": "Up to 37% above ₹5 Cr for normal income under Old Regime."
+      }
+    },
+    "2025-26": {
+      "financial_year": "2025-26",
+      "assessment_year": "2026-27",
+      "label": "FY 2025-26 (AY 2026-27)",
+      "governing_act": "Income-tax Act, 1961 (as amended by Finance Act, 2025)",
+      "cess_rate": 0.04,
+      "hra_metro_cities": ["Delhi", "Mumbai", "Kolkata", "Chennai"],
+      "hra_metro_rate": 0.50,
+      "hra_non_metro_rate": 0.40,
+      "hra_note": "4 metro cities (Delhi, Mumbai, Kolkata, Chennai) qualify for 50% of Basic+DA under the Old Regime.",
+      "house_property_std_deduction_rate": 0.30,
+      "house_property_loss_cap_old": 200000,
+      "professional_tax_cap_old": 2500,
+      "employer_perquisite_cap": 750000,
+      "deduction_caps": {
+        "sec_80c": 150000,
+        "sec_80ccd_1b": 50000,
+        "sec_80ccd_2_new_pct": 0.14,
+        "sec_80ccd_2_old_private_pct": 0.10,
+        "sec_80ccd_2_old_govt_pct": 0.14,
+        "sec_80d_self_below_60": 25000,
+        "sec_80d_self_senior": 50000,
+        "sec_80d_parents_below_60": 25000,
+        "sec_80d_parents_senior": 50000,
+        "sec_80d_preventive": 5000,
+        "sec_24b_self_occupied": 200000,
+        "sec_80tta": 10000,
+        "sec_80ttb": 50000
+      },
+      "new_regime": {
+        "name": "New Tax Regime (Default — Sec 115BAC)",
+        "is_default": true,
+        "standard_deduction": 75000,
+        "slabs": [
+          { "min": 0, "max": 400000, "rate": 0.00 },
+          { "min": 400000, "max": 800000, "rate": 0.05 },
+          { "min": 800000, "max": 1200000, "rate": 0.10 },
+          { "min": 1200000, "max": 1600000, "rate": 0.15 },
+          { "min": 1600000, "max": 2000000, "rate": 0.20 },
+          { "min": 2000000, "max": 2400000, "rate": 0.25 },
+          { "min": 2400000, "max": null, "rate": 0.30 }
+        ],
+        "rebate_87a": {
+          "max_taxable_income": 1200000,
+          "max_rebate": 60000,
+          "resident_only": true,
+          "marginal_relief": true
+        },
+        "surcharge": [
+          { "threshold": 5000000, "rate": 0.10 },
+          { "threshold": 10000000, "rate": 0.15 },
+          { "threshold": 20000000, "rate": 0.25 }
+        ],
+        "surcharge_note": "Capped at 25% under the New Tax Regime."
+      },
+      "old_regime": {
+        "name": "Old Tax Regime",
+        "is_default": false,
+        "standard_deduction": 50000,
+        "slabs_by_age": {
+          "below_60": [
+            { "min": 0, "max": 250000, "rate": 0.00 },
+            { "min": 250000, "max": 500000, "rate": 0.05 },
+            { "min": 500000, "max": 1000000, "rate": 0.20 },
+            { "min": 1000000, "max": null, "rate": 0.30 }
+          ],
+          "senior_60_79": [
+            { "min": 0, "max": 300000, "rate": 0.00 },
+            { "min": 300000, "max": 500000, "rate": 0.05 },
+            { "min": 500000, "max": 1000000, "rate": 0.20 },
+            { "min": 1000000, "max": null, "rate": 0.30 }
+          ],
+          "super_senior_80_plus": [
+            { "min": 0, "max": 500000, "rate": 0.00 },
+            { "min": 500000, "max": 1000000, "rate": 0.20 },
+            { "min": 1000000, "max": null, "rate": 0.30 }
+          ]
+        },
+        "rebate_87a": {
+          "max_taxable_income": 500000,
+          "max_rebate": 12500,
+          "resident_only": true,
+          "marginal_relief": false
+        },
+        "surcharge": [
+          { "threshold": 5000000, "rate": 0.10 },
+          { "threshold": 10000000, "rate": 0.15 },
+          { "threshold": 20000000, "rate": 0.25 },
+          { "threshold": 50000000, "rate": 0.37 }
+        ],
+        "surcharge_note": "Up to 37% above ₹5 Cr for normal income under Old Regime."
+      }
+    },
+    "2024-25": {
+      "financial_year": "2024-25",
+      "assessment_year": "2025-26",
+      "label": "FY 2024-25 (AY 2025-26)",
+      "governing_act": "Income-tax Act, 1961 (as amended by Finance (No. 2) Act, 2024)",
+      "cess_rate": 0.04,
+      "hra_metro_cities": ["Delhi", "Mumbai", "Kolkata", "Chennai"],
+      "hra_metro_rate": 0.50,
+      "hra_non_metro_rate": 0.40,
+      "hra_note": "4 metro cities (Delhi, Mumbai, Kolkata, Chennai) qualify for 50% of Basic+DA under the Old Regime.",
+      "house_property_std_deduction_rate": 0.30,
+      "house_property_loss_cap_old": 200000,
+      "professional_tax_cap_old": 2500,
+      "employer_perquisite_cap": 750000,
+      "deduction_caps": {
+        "sec_80c": 150000,
+        "sec_80ccd_1b": 50000,
+        "sec_80ccd_2_new_pct": 0.14,
+        "sec_80ccd_2_old_private_pct": 0.10,
+        "sec_80ccd_2_old_govt_pct": 0.14,
+        "sec_80d_self_below_60": 25000,
+        "sec_80d_self_senior": 50000,
+        "sec_80d_parents_below_60": 25000,
+        "sec_80d_parents_senior": 50000,
+        "sec_80d_preventive": 5000,
+        "sec_24b_self_occupied": 200000,
+        "sec_80tta": 10000,
+        "sec_80ttb": 50000
+      },
+      "new_regime": {
+        "name": "New Tax Regime (Default — Sec 115BAC)",
+        "is_default": true,
+        "standard_deduction": 75000,
+        "slabs": [
+          { "min": 0, "max": 300000, "rate": 0.00 },
+          { "min": 300000, "max": 700000, "rate": 0.05 },
+          { "min": 700000, "max": 1000000, "rate": 0.10 },
+          { "min": 1000000, "max": 1200000, "rate": 0.15 },
+          { "min": 1200000, "max": 1500000, "rate": 0.20 },
+          { "min": 1500000, "max": null, "rate": 0.30 }
+        ],
+        "rebate_87a": {
+          "max_taxable_income": 700000,
+          "max_rebate": 25000,
+          "resident_only": true,
+          "marginal_relief": true
+        },
+        "surcharge": [
+          { "threshold": 5000000, "rate": 0.10 },
+          { "threshold": 10000000, "rate": 0.15 },
+          { "threshold": 20000000, "rate": 0.25 }
+        ],
+        "surcharge_note": "Capped at 25% under the New Tax Regime."
+      },
+      "old_regime": {
+        "name": "Old Tax Regime",
+        "is_default": false,
+        "standard_deduction": 50000,
+        "slabs_by_age": {
+          "below_60": [
+            { "min": 0, "max": 250000, "rate": 0.00 },
+            { "min": 250000, "max": 500000, "rate": 0.05 },
+            { "min": 500000, "max": 1000000, "rate": 0.20 },
+            { "min": 1000000, "max": null, "rate": 0.30 }
+          ],
+          "senior_60_79": [
+            { "min": 0, "max": 300000, "rate": 0.00 },
+            { "min": 300000, "max": 500000, "rate": 0.05 },
+            { "min": 500000, "max": 1000000, "rate": 0.20 },
+            { "min": 1000000, "max": null, "rate": 0.30 }
+          ],
+          "super_senior_80_plus": [
+            { "min": 0, "max": 500000, "rate": 0.00 },
+            { "min": 500000, "max": 1000000, "rate": 0.20 },
+            { "min": 1000000, "max": null, "rate": 0.30 }
+          ]
+        },
+        "rebate_87a": {
+          "max_taxable_income": 500000,
+          "max_rebate": 12500,
+          "resident_only": true,
+          "marginal_relief": false
+        },
+        "surcharge": [
+          { "threshold": 5000000, "rate": 0.10 },
+          { "threshold": 10000000, "rate": 0.15 },
+          { "threshold": 20000000, "rate": 0.25 },
+          { "threshold": 50000000, "rate": 0.37 }
+        ],
+        "surcharge_note": "Up to 37% above ₹5 Cr for normal income under Old Regime."
+      }
+    }
+  }
+}

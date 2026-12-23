@@ -1,0 +1,21 @@
+# Python / Backend
+backend/.venv/
+backend/__pycache__/
+backend/app/__pycache__/
+backend/tests/__pycache__/
+backend/.pytest_cache/
+backend/.env
+backend/data/*.db
+backend/data/.jwt_secret
+backend/data/reports/*.pdf
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
